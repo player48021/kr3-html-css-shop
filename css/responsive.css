@@ -1,0 +1,67 @@
+/* Практика №12. Mobile First: две колонки товаров уже на телефоне. */
+.products-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+
+@media (min-width: 520px) {
+  .container { width: min(calc(100% - 46px), var(--container-width)); }
+  .benefits { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .benefits li { align-items: flex-start; }
+  .product-card__info { padding: 14px; }
+  .product-type { font-size: .79rem; }
+  .contact-grid, .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .form-wide { grid-column: 1 / -1; }
+  .cart-row { grid-template-columns: 74px 1fr max-content; }
+  .cart-row__controls { grid-column: auto; }
+}
+@media (min-width: 640px) {
+  html { scroll-padding-top: 90px; }
+  .header-inner { grid-template-columns: auto 1fr auto; min-height: 73px; gap: 14px; }
+  .site-nav { grid-row: auto; grid-column: auto; justify-content: center; gap: 4px; }
+  .site-nav a { padding-inline: 12px; }
+  .hero { min-height: clamp(415px, 45vw, 550px); align-items: center; margin-top: 25px; }
+  .hero-content { padding-top: clamp(23px, 5vw, 65px); }
+  .hero-shade { background: linear-gradient(90deg,#f3ebdc 4%,#f6efe3df 30%,#f6efe366 57%,transparent 84%); }
+  .hero-media { left: 10%; width: 90%; mask-image: linear-gradient(90deg, transparent, #000 19%); }
+  .hero-media img { object-position: 62% center; }
+  .hero-product { top: auto; right: 20px; bottom: 20px; padding: 12px 14px; }
+  .hero-product strong { font-size: 1rem; }
+  .benefits { gap: 12px; }
+  .benefits li { padding: 13px 14px; align-items: center; }
+  .products-grid { gap: 15px; }
+  .section-heading { margin-bottom: 19px; }
+  .footer-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .85fr) minmax(0, 1.15fr); gap: 26px; }
+  .footer-brand { grid-column: auto; }
+}
+@media (min-width: 860px) {
+  .container { width: min(calc(100% - 64px), var(--container-width)); }
+  .site-nav { gap: 10px; }
+  .hero-product { right: 26px; bottom: 25px; }
+  .hero h1 { margin: 23px 0; }
+  .hero-content .button { min-height: 50px; padding-inline: 18px; font-size: .92rem; }
+  .products-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .catalog-layout { grid-template-columns: minmax(190px, 225px) minmax(0, 1fr); align-items: start; gap: 24px; }
+  .catalog-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .filters form { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .product-detail { grid-template-columns: 1.15fr 1fr; gap: 42px; }
+  .cart-layout { grid-template-columns: minmax(0,1fr) minmax(290px, .54fr); gap: 20px; }
+  .footer-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, .9fr) minmax(0, 1.2fr); gap: 34px; }
+}
+@media (min-width: 1150px) {
+  .benefits li { gap: 13px; padding: 15px 19px; }
+  .benefits li strong { font-size: .97rem; }
+  .benefits li small { font-size: .82rem; }
+  .products-grid { gap: 18px; }
+  .catalog-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .product-card__info { padding: 16px; }
+}
+@media (max-width: 365px) {
+  .container { width: calc(100% - 22px); }
+  .hero-content { padding-inline: 15px; }
+  .hero .actions { gap: 7px; }
+  .hero .button { padding-inline: 9px; font-size: .78rem; }
+  .header-actions { gap: 2px; }
+  .product-card__info { padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

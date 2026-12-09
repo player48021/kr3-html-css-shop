@@ -1,0 +1,142 @@
+.shop-stats,
+.category-guide {
+  display: grid;
+  gap: clamp(8px, 1.5vw, 18px);
+  margin: 0;
+  padding: 0;
+}
+
+.shop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.stat-card {
+  --stat-tint: var(--color-accent-soft);
+  --stat-ink: var(--color-link);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: clamp(12px, 3vw, 28px);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--stat-tint), #fff 98%);
+}
+
+.stat-card:nth-child(2) { --stat-tint: var(--color-lavender); --stat-ink: #594775; }
+.stat-card:nth-child(3) { --stat-tint: var(--color-mint); --stat-ink: #305b45; }
+.stat-card:nth-child(4) { --stat-tint: var(--color-blue); --stat-ink: #345773; }
+.stat-card dt { font-weight: 650; color: var(--color-text); line-height: 1.32; text-wrap: balance; }
+.stat-card dd { margin: 0; }
+.stat-value {
+  display: block;
+  color: var(--stat-ink);
+  font-size: clamp(2.9rem, 8vw, 5.25rem);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+
+.category-guide { list-style: none; }
+.category-guide li { min-width: 0; }
+.category-guide a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 100%;
+  padding: clamp(12px, 2.4vw, 21px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: border-color .2s, box-shadow .2s;
+}
+.category-guide strong { display: block; font-size: 1.08rem; margin-bottom: 4px; }
+.category-guide small { display: block; color: var(--color-muted); font-size: .88rem; line-height: 1.45; }
+.category-guide img {
+  flex: 0 0 auto;
+  width: clamp(62px, 20vw, 90px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+  transition: transform .24s ease-out;
+}
+.category-guide a:is(:hover, :focus-visible) {
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 8px 26px #26342a12;
+}
+.category-guide a:is(:hover, :focus-visible) strong { color: var(--color-link); }
+
+.project-note {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 4vw, 44px);
+  background: linear-gradient(130deg, var(--color-mint), var(--color-surface) 86%);
+}
+.project-note h2 { margin-bottom: 14px; }
+.project-note p { max-width: 63ch; }
+.project-note p:last-child { margin-bottom: 0; }
+.project-note .actions { align-self: center; }
+
+@media (min-width: 600px) {
+  .category-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 860px) {
+  .shop-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .category-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-note { grid-template-columns: minmax(0, 1fr) minmax(0, .35fr); }
+  .project-note .actions { justify-self: end; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero .stage-device {
+    animation-name: about-device;
+    animation-duration: 3.2s;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    animation-delay: var(--device-delay, 0s);
+  }
+  .about-hero .stage-device--2 { --device-delay: .18s; }
+  .about-hero .stage-device--3 { --device-delay: .34s; }
+  .about-hero .device-stage::after { animation: about-orbit 3.8s ease-out both; }
+  .stat-card--counted::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--stat-ink);
+    transform-origin: left center;
+    animation: stat-line .56s ease-out both;
+  }
+  .category-guide a:is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(-4deg); }
+
+  @supports (animation-timeline: view()) {
+    .category-guide li,
+    .project-note,
+    .split-story .story-media {
+      animation: editorial-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+
+  @keyframes about-device {
+    0% { transform: translateY(28px) rotate(calc(var(--angle) - 6deg)) scale(.91); }
+    32% { transform: translateY(-9px) rotate(calc(var(--angle) + 2deg)) scale(1.015); }
+    66% { transform: translateY(3px) rotate(calc(var(--angle) - 1deg)); }
+    100% { transform: rotate(var(--angle)); }
+  }
+  @keyframes about-orbit {
+    from { transform: rotate(-15deg) scale(.93); }
+    to { transform: rotate(20deg); }
+  }
+  @keyframes stat-line {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-copy { animation: none; }
+}

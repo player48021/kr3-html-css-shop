@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru" data-page="cart">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Корзина и калькулятор — Электрон</title>
+  <meta name="description" content="Корзина магазина электроники Электрон: количество, промокод, доставка и стоимость заказа.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/discovery.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Электрон — главная"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></span><span>электрон<span class="brand-dot">.</span></span></a>
+    <nav class="site-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></nav>
+    <div class="header-actions">
+      <a class="icon-button" href="catalog.html#search" aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></a>
+      <a class="icon-button" href="favorites.html" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span class="counter" data-favorite-count hidden></span></a>
+      <a class="icon-button header-compare" href="compare.html" aria-label="Сравнение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></a>
+      <a class="icon-button header-cart" href="cart.html" aria-label="Корзина" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="counter" data-cart-count hidden></span></a>
+    </div>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<div class="container"><div class="page-intro"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Корзина</span></nav><h1>Корзина</h1><p>Проверь товары, выбери способ получения и рассчитай стоимость.</p></div>
+  <div class="cart-layout" data-cart-layout hidden>
+    <section class="glass cart-panel" aria-labelledby="cart-items-title"><h2 id="cart-items-title">Товары в заказе</h2><ul class="cart-items" data-cart-lines></ul></section>
+    <section class="glass cart-panel" aria-labelledby="cart-total-title"><h2 id="cart-total-title">Калькулятор</h2>
+      <div class="field"><label for="delivery">Способ получения</label><select id="delivery"><option value="pickup">Самовывоз</option><option value="courier">Курьер</option></select></div>
+      <form class="promo" id="promo-form"><div class="field"><label for="promo">Промокод</label><input type="text" id="promo" name="promo" maxlength="24" autocomplete="off" placeholder="ELECTRON10"></div><button type="submit" class="button button--secondary">Применить</button></form>
+      <p class="promo-feedback" data-promo-feedback role="status"></p>
+      <dl class="totals"><div><dt>Товары</dt><dd data-subtotal>—</dd></div><div><dt>Скидка</dt><dd data-discount>—</dd></div><div><dt>Доставка</dt><dd data-shipping>—</dd></div><div class="totals__grand"><dt>Итого</dt><dd data-total>—</dd></div></dl>
+      <a class="button button--primary checkout-link" href="order.html">Оформить заказ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+  </div>
+  <section class="empty glass" data-cart-empty hidden><h2>Корзина пуста</h2><p>Добавь нужные товары из каталога.</p><a class="button button--primary" href="catalog.html">Смотреть каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>
+</div>
+<div class="container"><section class="section order-guide"><div class="section-heading"><h2>Как оформить заказ</h2></div><ol class="guide-steps">
+  <li class="glass"><span class="step-badge" aria-hidden="true">01</span><h3>Выбери модель</h3><p>Открой характеристики товара. Если выбираешь между устройствами, добавь их в сравнительную таблицу.</p><a class="text-link" href="compare.html">Сравнить товары <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+  <li class="glass"><span class="step-badge" aria-hidden="true">02</span><h3>Проверь условия</h3><p>В корзине можно изменить количество, применить промокод и выбрать доставку или самовывоз.</p><a class="text-link" href="index.html#faq">Условия доставки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+  <li class="glass"><span class="step-badge" aria-hidden="true">03</span><h3>Оформи заявку</h3><p>Для учебной заявки подойдут тестовые контактные данные. После проверки формы появится итог заказа.</p><a class="text-link" href="contacts.html#location">Где находится самовывоз <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+</ol></section><section class="section product-recommendations"><div class="section-heading"><h2>Можно добавить к заказу</h2><a class="text-link" href="catalog.html">Весь каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="products-grid"><article class="product-card" data-product="airpods-4">
+  <a class="product-card__media packshot" href="product-airpods-4.html" tabindex="-1">
+    <img src="images/airpods-4.webp" alt="Белые AirPods 4 в открытом зарядном кейсе на белом фоне" width="247" height="220" loading="lazy" decoding="async">
+  </a>
+  <button class="icon-button favorite-button" type="button" data-favorite="airpods-4" aria-label="Избранное: Apple AirPods 4" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>
+  <button class="icon-button compare-button" type="button" data-compare="airpods-4" aria-label="Сравнить: Apple AirPods 4" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></button>
+  <div class="product-card__info"><p class="product-type">Беспроводные наушники</p><h3 class="product-card__title"><a href="product-airpods-4.html">Apple AirPods 4</a></h3>
+    <div class="product-card__bottom"><div class="product-price"><strong>10 380 ₽</strong></div><button class="icon-button add-button" type="button" data-add="airpods-4" aria-label="В корзину: Apple AirPods 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+</article>
+<article class="product-card" data-product="apple-watch-11">
+  <a class="product-card__media packshot" href="product-apple-watch-11.html" tabindex="-1">
+    <img src="images/apple-watch-11.jpg" alt="Чёрные Apple Watch Series 11 со спортивным ремешком на белом фоне" width="247" height="220" loading="lazy" decoding="async">
+  </a>
+  <button class="icon-button favorite-button" type="button" data-favorite="apple-watch-11" aria-label="Избранное: Apple Watch Series 11" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>
+  <button class="icon-button compare-button" type="button" data-compare="apple-watch-11" aria-label="Сравнить: Apple Watch Series 11" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></button>
+  <div class="product-card__info"><p class="product-type">Смарт-часы</p><h3 class="product-card__title"><a href="product-apple-watch-11.html">Apple Watch Series 11</a></h3>
+    <div class="product-card__bottom"><div class="product-price"><strong>32 990 ₽</strong></div><button class="icon-button add-button" type="button" data-add="apple-watch-11" aria-label="В корзину: Apple Watch Series 11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+</article>
+<article class="product-card" data-product="ipad-air-11">
+  <a class="product-card__media packshot" href="product-ipad-air-11.html" tabindex="-1">
+    <img src="images/ipad-air-11.webp" alt="Голубой iPad Air M3 с экраном и задней панелью на белом фоне" width="247" height="220" loading="lazy" decoding="async">
+  </a>
+  <button class="icon-button favorite-button" type="button" data-favorite="ipad-air-11" aria-label="Избранное: iPad Air 11 M3" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>
+  <button class="icon-button compare-button" type="button" data-compare="ipad-air-11" aria-label="Сравнить: iPad Air 11 M3" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></button>
+  <div class="product-card__info"><p class="product-type">Планшет</p><h3 class="product-card__title"><a href="product-ipad-air-11.html">iPad Air 11 M3</a></h3>
+    <div class="product-card__bottom"><div class="product-price"><strong>52 990 ₽</strong></div><button class="icon-button add-button" type="button" data-add="ipad-air-11" aria-label="В корзину: iPad Air 11 M3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+</article>
+<article class="product-card" data-product="macbook-air-m5">
+  <a class="product-card__media packshot" href="product-macbook-air-m5.html" tabindex="-1">
+    <img src="images/macbook-air-m5.webp" alt="Открытый серебристый MacBook Air M5 на белом фоне" width="247" height="220" loading="lazy" decoding="async">
+  </a>
+  <button class="icon-button favorite-button" type="button" data-favorite="macbook-air-m5" aria-label="Избранное: MacBook Air M5" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>
+  <button class="icon-button compare-button" type="button" data-compare="macbook-air-m5" aria-label="Сравнить: MacBook Air M5" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></button>
+  <div class="product-card__info"><p class="product-type">Ноутбук</p><h3 class="product-card__title"><a href="product-macbook-air-m5.html">MacBook Air M5</a></h3>
+    <div class="product-card__bottom"><div class="product-price"><strong>114 990 ₽</strong></div><button class="icon-button add-button" type="button" data-add="macbook-air-m5" aria-label="В корзину: MacBook Air M5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+</article></div></section><section class="section guide-faq"><div class="section-heading"><h2>Вопросы о корзине</h2></div><div class="faq-list">
+  <details open><summary>Как получить заказ?</summary><p>Выбери самовывоз или курьера в корзине. Адрес и карта есть на странице <a href="contacts.html#location">контактов</a>.</p></details>
+  <details><summary>Сколько стоит доставка?</summary><p>Самовывоз бесплатный. Курьер стоит 490 ₽. После скидки от 15 000 ₽ доставка бесплатная.</p></details>
+  <details><summary>Когда меняется итоговая сумма?</summary><p>При изменении количества, способа доставки или промокода. Расчёт сразу виден в корзине.</p></details>
+  <details><summary>Как вернуть товар?</summary><p>«Электрон» — учебный магазин. Оформление заявки, доставка и возврат показаны как демонстрационные сценарии.</p></details>
+</div></section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Электрон — главная"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></span><span>электрон<span class="brand-dot">.</span></span></a>
+        <p>Электроника для работы, игр и повседневных задач.</p>
+      </div>
+      <nav aria-label="Покупателям">
+        <h2>Покупателям</h2>
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="cart.html">Корзина</a></li>
+          <li><a href="about.html">О магазине</a></li>
+          <li><a href="index.html#faq">Доставка и возврат</a></li>
+        </ul>
+      </nav>
+      <section aria-label="Контакты магазина">
+        <h2>Контакты</h2>
+        <address class="footer-contacts">
+          <a href="contacts.html#location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Москва, просп. Вернадского, 78с4</span></a>
+          <a href="tel:+79000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 3 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 3-1 4c-9 1-18-8-17-17Z"/></svg><span>+7 (900) 000-00-00</span></a>
+          <span class="footer-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ежедневно 10:00–20:00</span></span>
+          <a href="mailto:shop@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>shop@example.com</span></a>
+        </address>
+      </section>
+    </div>
+    <div class="footer-bottom">© 2026 Электрон · Учебный магазин</div>
+  </div>
+</footer>
+<dialog class="shop-dialog" id="cart-dialog" aria-labelledby="dialog-title">
+  <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <span class="dialog-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>
+  <h2 id="dialog-title">Товар в корзине</h2>
+  <p data-dialog-message></p>
+  <div class="actions"><a class="button button--primary" href="cart.html">В корзину <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button type="button" class="button button--secondary" data-close-dialog>Продолжить покупки</button></div>
+</dialog>
+<p id="shop-status" class="sr-only" role="status"></p>
+<p class="compare-toast glass" data-compare-status role="status" hidden></p>
+</body>
+</html>
