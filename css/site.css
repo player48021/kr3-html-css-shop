@@ -11,6 +11,25 @@
   background: var(--color-accent-soft);
 }
 
+[data-theme-motion]::view-transition-group(root),
+[data-theme-motion]::view-transition-old(root),
+[data-theme-motion]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-theme-motion]::view-transition-image-pair(root) { isolation: auto; }
+[data-theme-motion="expand"]::view-transition-new(root),
+[data-theme-motion="contract"]::view-transition-old(root) {
+  z-index: 1;
+  animation: theme-wave .58s cubic-bezier(.25, .65, .35, 1) both;
+}
+[data-theme-motion="contract"]::view-transition-old(root) { animation-direction: reverse; }
+
+@keyframes theme-wave {
+  from { clip-path: circle(0 at var(--theme-wave-origin)); }
+  to { clip-path: circle(var(--theme-wave-size) at var(--theme-wave-origin)); }
+}
+
 .corner-button {
   position: fixed;
   z-index: 8;

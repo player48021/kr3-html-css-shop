@@ -163,8 +163,8 @@
       button.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
     }
     updateToggle();
-    button.addEventListener('click', () => {
-      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+    function saveTheme(theme) {
       applyTheme(theme);
       updateToggle();
       try {
@@ -172,6 +172,35 @@
       } catch {
         // Текущая страница остаётся в выбранной теме.
       }
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    button.addEventListener('click', () => {
+      if (root.hasAttribute('data-theme-motion')) return;
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition || reducedMotion.matches) {
+        saveTheme(theme);
+        return;
+      }
+
+      const bounds = button.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const radius = Math.ceil(Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      )) + 2;
+      root.style.setProperty('--theme-wave-origin', `${x}px ${y}px`);
+      root.style.setProperty('--theme-wave-size', `${radius}px`);
+      root.dataset.themeMotion = theme === 'dark' ? 'expand' : 'contract';
+
+      const transition = document.startViewTransition(() => saveTheme(theme));
+      transition.ready.catch(() => {});
+      transition.finished.finally(() => {
+        delete root.dataset.themeMotion;
+        root.style.removeProperty('--theme-wave-origin');
+        root.style.removeProperty('--theme-wave-size');
+      }).catch(() => {});
     });
     window.addEventListener('storage', (event) => {
       if (event.key !== themeKey) return;
