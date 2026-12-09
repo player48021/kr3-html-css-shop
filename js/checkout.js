@@ -126,6 +126,10 @@
     const address = document.getElementById('order-address');
     const phone = document.getElementById('order-phone');
     const name = document.getElementById('order-name');
+    const profile = window.ShopAccount.getProfile();
+    if (!name.value) name.value = profile.name;
+    const email = document.getElementById('order-email');
+    if (!email.value) email.value = profile.email;
     const submit = orderForm.querySelector('button[type="submit"]');
     let submitting = false;
 
@@ -182,7 +186,8 @@
       submit.disabled = true;
       try {
         const items = Cart.getItems();
-        const result = await Cart.quote(products, items, preferences.delivery, preferences.promo);
+        const deliveryMethod = preferences.delivery;
+        const result = await Cart.quote(products, items, deliveryMethod, preferences.promo);
         if (JSON.stringify(items) !== JSON.stringify(Cart.getItems())) {
           alert.textContent = 'Корзина изменилась в другой вкладке. Проверь итог и отправь заявку ещё раз.';
           getQuote(render);
@@ -196,8 +201,12 @@
         savePreferences({ delivery: 'pickup', promo: '' });
         updateHeader();
         orderForm.reset();
+        const orderItems = result.lines
+          .map(({ id, quantity }) => `${byId.get(id)?.name || id} × ${quantity}`).join(', ');
+        const saved = window.ShopAccount.recordOrder(result.total, deliveryMethod, orderItems);
         document.querySelector('[data-order-success]').textContent = 'Итого: ' + Shop.formatPrice(result.total)
-          + '. Способ получения: ' + (preferences.delivery === 'courier' ? 'курьер.' : 'самовывоз.');
+          + '. Способ получения: ' + (deliveryMethod === 'courier' ? 'курьер.' : 'самовывоз.')
+          + (saved ? '' : ' Браузер не разрешил сохранить заявку в личном кабинете.');
         layout.hidden = true;
         success.hidden = false;
         success.focus();
