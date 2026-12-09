@@ -21,7 +21,6 @@
     moon: '<path d="M20.9 13.4A9.1 9.1 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
     message: '<path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-3.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 10h7m-7 3.5h5"/>',
-    up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     send: '<path d="M3 11.5 21 3l-5.8 18-3.5-8.2L3 11.5Zm8.7 1.3L21 3"/>'
   };
@@ -68,7 +67,10 @@
     document.body.insertAdjacentHTML('beforeend', `
       <button class="corner-button assistant-toggle" type="button" aria-label="Личный ассистент"
         title="Личный ассистент" aria-controls="shop-assistant" aria-expanded="false">${icon('message')}</button>
-      <button class="corner-button back-to-top" type="button" aria-label="Наверх" title="Наверх">${icon('up')}</button>
+      <button class="corner-button back-to-top" type="button" aria-label="Наверх" title="Наверх">
+        <img src="images/up-arrow.png" width="32" height="32" alt="">
+        <span aria-hidden="true">UP</span>
+      </button>
       <dialog class="assistant-panel" id="shop-assistant" aria-labelledby="assistant-title">
         <header class="assistant-header">
           <span class="assistant-symbol">${icon('message')}</span>
