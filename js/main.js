@@ -205,10 +205,15 @@
 
     function render() {
       const recent = Shop.readList(recentKey).map((id) => byId.get(id)).filter(Boolean);
-      list.replaceChildren(...recent.map((product) => element('li', { class: 'account-order account-order-summary' }, [
-        element('a', { class: 'text-link', href: productURL(product.id) }, [product.name]),
-        element('span', {}, [Shop.formatPrice(product.price)])
-      ])));
+      list.replaceChildren(...recent.map((product) => {
+        const thumbnail = image(product, '48px');
+        thumbnail.alt = '';
+        thumbnail.width = thumbnail.height = 48;
+        return element('li', { class: 'account-order account-order-summary recent-product-row' }, [
+          element('a', { class: 'text-link recent-product-link', href: productURL(product.id) }, [thumbnail, product.name]),
+          element('span', {}, [Shop.formatPrice(product.price)])
+        ]);
+      }));
       empty.hidden = recent.length > 0;
       clear.hidden = recent.length === 0;
     }
