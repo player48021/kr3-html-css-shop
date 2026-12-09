@@ -18,7 +18,7 @@
   <script src="js/cart.js" defer></script>
 
   <script src="js/discovery.js" defer></script>
-  <script src="js/main.js?v=storefront" defer></script>
+  <script src="js/main.js?v=recent-products" defer></script>
   <script src="js/account.js" defer></script>
 </head>
 <body id="top">
@@ -65,6 +65,14 @@
         <ul class="account-orders" id="account-orders"></ul>
       </section>
     </div>
+    <section class="section glass account-panel" aria-labelledby="recent-title" data-recent-viewed>
+      <div class="section-heading">
+        <h2 id="recent-title" tabindex="-1">Недавно смотрел</h2>
+        <button type="button" class="button button--secondary" data-recent-clear hidden>Очистить историю</button>
+      </div>
+      <p data-recent-empty>Открой карточку товара, чтобы позже вернуться к ней из истории.</p>
+      <ol class="account-orders" data-recent-list></ol>
+    </section>
     <section class="page-support" aria-labelledby="page-support-title">
     <div class="section-heading"><h2 id="page-support-title">Твои данные и покупки</h2></div>
     <div class="support-grid">

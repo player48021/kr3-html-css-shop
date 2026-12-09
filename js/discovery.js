@@ -83,6 +83,17 @@
     }
 
     document.addEventListener('click', (event) => {
+      const preset = event.target.closest('button[data-compare-pair]');
+      if (preset) {
+        const ids = preset.dataset.comparePair.split(' ');
+        if (ids.length !== 2 || new Set(ids).size !== 2 || !ids.every((id) => byId.has(id))) return;
+        Shop.saveList(key, ids);
+        refresh();
+        announce('В таблице сравнения выбраны две модели.');
+        document.getElementById('compare-title').focus();
+        return;
+      }
+
       const button = event.target.closest('button[data-compare], button[data-compare-remove]');
       if (!button) return;
       const id = button.dataset.compare || button.dataset.compareRemove;

@@ -5,6 +5,7 @@
   const Cart = window.ShopCart;
   const page = document.documentElement.dataset.page;
   const favoriteKey = 'impulse.favorites';
+  const recentKey = 'electron.recent-products';
   const dialogue = document.getElementById('cart-dialog');
   const status = document.getElementById('shop-status');
   const icons = {
@@ -186,9 +187,62 @@
     document.querySelector('[data-favorites-empty]').hidden = results.length > 0;
   }
 
+  function rememberProduct(id) {
+    try {
+      const previous = Shop.readList(recentKey).filter((value) => typeof value === 'string');
+      Shop.saveList(recentKey, [...new Set([id, ...previous])].slice(0, 6));
+    } catch {
+      // Карточка остаётся доступной при отключённом хранилище.
+    }
+  }
+
+  function showRecentProducts(byId) {
+    const section = document.querySelector('[data-recent-viewed]');
+    if (!section) return;
+    const list = section.querySelector('[data-recent-list]');
+    const empty = section.querySelector('[data-recent-empty]');
+    const clear = section.querySelector('[data-recent-clear]');
+
+    function render() {
+      const recent = Shop.readList(recentKey).map((id) => byId.get(id)).filter(Boolean);
+      list.replaceChildren(...recent.map((product) => element('li', { class: 'account-order account-order-summary' }, [
+        element('a', { class: 'text-link', href: productURL(product.id) }, [product.name]),
+        element('span', {}, [Shop.formatPrice(product.price)])
+      ])));
+      empty.hidden = recent.length > 0;
+      clear.hidden = recent.length === 0;
+    }
+
+    clear.addEventListener('click', () => {
+      try {
+        Shop.saveList(recentKey, []);
+      } catch {
+        status.textContent = 'Браузер не разрешил очистить историю.';
+        return;
+      }
+      render();
+      section.querySelector('h2').focus();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === recentKey || event.key === null) render();
+    });
+    window.addEventListener('pageshow', render);
+    render();
+  }
+
   async function start() {
     const products = await Shop.loadProducts();
     const byId = new Map(products.map((product) => [product.id, product]));
+    if (page === 'product') {
+      const id = document.querySelector('.product-detail [data-add]')?.dataset.add;
+      if (byId.has(id)) {
+        rememberProduct(id);
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) rememberProduct(id);
+        });
+      }
+    }
+    if (page === 'account') showRecentProducts(byId);
     if (page === 'catalog' || page === 'index') setupCatalog(products.filter((product) => !product.legacy));
     if (page === 'favorites') renderFavorites(products);
     if (page === 'cart' || page === 'order') window.ShopCheckout.start(page, products);

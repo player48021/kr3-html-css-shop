@@ -58,6 +58,7 @@
 .compare-option[aria-pressed="true"] { color: var(--color-link); background: var(--color-accent-soft); border-color: var(--color-link); }
 .compare-option::after { margin-left: 3px; content: "+" / ""; }
 .compare-option[aria-pressed="true"]::after { content: "✓" / ""; }
+.compare-pair { margin-top: 8px; }
 
 .privacy-document {
   display: grid;

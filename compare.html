@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="css/style.css?v=storefront">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/site.css?v=theme-wave">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/pages.css?v=shortcuts">
   <script src="js/products.js?v=photo-descriptions" defer></script>
   <script src="js/data.js?v=photo-descriptions" defer></script>
   <script src="js/cart.js" defer></script>
   
-  <script src="js/discovery.js" defer></script>
+  <script src="js/discovery.js?v=shortcuts" defer></script>
   <script src="js/main.js?v=storefront" defer></script>
 </head>
 <body id="top">
@@ -40,7 +40,7 @@
 <main id="main-content" tabindex="-1">
 <div class="container"><div class="page-intro"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Сравнение товаров</span></nav><h1>Сравнение товаров</h1><p>Выбери до трёх устройств и посмотри их характеристики рядом.</p></div>
   <section class="glass compare-panel" aria-labelledby="compare-title">
-    <div class="section-heading"><h2 id="compare-title">Таблица характеристик</h2><label class="checkbox"><input type="checkbox" id="compare-differences" disabled> Только различия</label></div>
+    <div class="section-heading"><h2 id="compare-title" tabindex="-1">Таблица характеристик</h2><label class="checkbox"><input type="checkbox" id="compare-differences" disabled> Только различия</label></div>
     <p data-compare-guidance hidden>Добавь ещё одну модель, чтобы увидеть различия.</p>
     <div class="table-wrapper compare-scroll" data-compare-table tabindex="0" role="region" aria-label="Таблица сравнения" hidden></div>
     <div class="empty" data-compare-empty><h3>В таблице пока нет товаров</h3><p>Нажми на значок сравнения в карточке или выбери модели ниже.</p><a class="button button--primary" href="catalog.html">Открыть каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
@@ -60,19 +60,22 @@
     </div>
   </section>
   <section class="page-support" aria-labelledby="page-support-title">
-    <div class="section-heading"><h2 id="page-support-title">С чего начать сравнение</h2></div>
+    <div class="section-heading"><h2 id="page-support-title">Готовые пары для сравнения</h2><p class="section-subtitle">Выбранная пара заменит текущий список.</p></div>
     <div class="support-grid">
       <article class="glass support-card">
         <h3>Телефоны</h3>
-        <p>Для iPhone 16 и iPhone 17 Pro в таблице видна разница в диагонали, памяти и процессоре.</p>
+        <div><p>Для iPhone 16 и iPhone 17 Pro в таблице видна разница в диагонали, памяти и процессоре.</p>
+          <button type="button" class="button button--secondary compare-pair" data-compare-pair="iphone-16 iphone-17-pro">Сравнить два iPhone</button></div>
       </article>
       <article class="glass support-card">
         <h3>Планшеты</h3>
-        <p>У iPad Air и Galaxy Tab одинаковая диагональ, а тип экрана различается. Повторы можно скрыть переключателем «Только различия».</p>
+        <div><p>У iPad Air и Galaxy Tab одинаковая диагональ, а тип экрана различается. Повторы можно скрыть переключателем «Только различия».</p>
+          <button type="button" class="button button--secondary compare-pair" data-compare-pair="ipad-air-11 galaxy-tab-s11">Сравнить планшеты</button></div>
       </article>
       <article class="glass support-card">
         <h3>Ноутбуки</h3>
-        <p>У MacBook Air и MacBook Neo сопоставь объём оперативной памяти и SSD. Это поможет выбрать конфигурацию под свои программы.</p>
+        <div><p>У MacBook Air и MacBook Neo сопоставь объём оперативной памяти и SSD. Это поможет выбрать конфигурацию под свои программы.</p>
+          <button type="button" class="button button--secondary compare-pair" data-compare-pair="macbook-air-m5 macbook-neo">Сравнить два MacBook</button></div>
       </article>
     </div>
   </section>
