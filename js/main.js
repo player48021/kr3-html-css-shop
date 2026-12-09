@@ -160,7 +160,7 @@
     });
     filter();
 
-    // Практика №15. Учебная демонстрация через Console и textContent.
+    // Показываем пример расчёта скидки для первого товара каталога.
     const output = document.querySelector('[data-practice-output]');
     if (!output) return;
     const demo = products[0];
@@ -168,7 +168,7 @@
     const discount = Shop.calculateDiscount(demo.price, percent);
     const priceWithDiscount = Shop.calculateFinalPrice(demo.price, percent);
     const summary = Shop.createProductSummary(demo);
-    console.info('Практика №15', { demo, discount, priceWithDiscount, summary });
+    console.info('Расчёт скидки', { demo, discount, priceWithDiscount, summary });
     output.textContent = summary + '. Скидка 10%: '
       + Shop.formatPrice(discount) + '. Цена со скидкой: ' + Shop.formatPrice(priceWithDiscount) + '.';
   }

@@ -1,4 +1,4 @@
-/* Практика №12. Mobile First: две колонки товаров уже на телефоне. */
+/* На телефоне каталог размещает товары в две колонки. */
 .products-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 
 @media (min-width: 520px) {

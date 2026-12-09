@@ -1,4 +1,4 @@
-/* Палитра KR2 Bootstrap Shop. */
+/* Основная палитра магазина. */
 :root {
   color-scheme: light;
   --color-bg: #f8f7f3;
@@ -230,6 +230,7 @@ details p a { text-decoration: underline; color: var(--color-link); }
   border-top: 1px solid #526056;
   color: #c7d1c5;
   font-size: .82rem;
+  text-align: center;
 }
 .page-intro { margin: 26px 0 24px; animation: content-arrive .45s ease both; }
 .page-intro h1 { margin-top: 15px; overflow-wrap: anywhere; }
