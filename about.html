@@ -14,15 +14,16 @@
   <script src="js/site.js?v=storefront"></script>
   <link rel="stylesheet" href="css/style.css?v=storefront">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/about.css?v=photo-map">
   <link rel="stylesheet" href="css/site.css?v=theme-wave">
-  <script src="js/products.js" defer></script>
-  <script src="js/data.js" defer></script>
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/products.js?v=photo-descriptions" defer></script>
+  <script src="js/data.js?v=photo-descriptions" defer></script>
   <script src="js/cart.js" defer></script>
   
   <script src="js/discovery.js" defer></script>
   <script src="js/main.js?v=storefront" defer></script>
-  <script src="js/about.js" defer></script>
+  <script src="js/about.js?v=photo-map" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -69,7 +70,18 @@
       </div>
     </dl>
   </section>
-  <section class="section split-story"><div class="glass story-media packshot"><img src="images/galaxy-tab-s11.webp" alt="Планшет Galaxy Tab S11" width="247" height="220" loading="lazy"></div>
+  <section class="section split-story">
+    <figure class="glass story-media packshot catalog-photo">
+      <img src="images/galaxy-tab-s11.webp" alt="Серый Samsung Galaxy Tab S11 показан горизонтально с двух сторон. Передний экран с розово-оранжевым рисунком пересекает светлое перо S Pen. У задней панели видна круглая камера." width="230" height="230" loading="lazy" usemap="#galaxy-details">
+      <map name="galaxy-details" id="galaxy-details">
+        <area shape="poly" coords="134,175,209,94,229,94,228,114,153,194" href="product-galaxy-tab-s11.html#product-insight-title" alt="Перо S Pen — особенности модели">
+        <area shape="rect" coords="6,62,202,192" href="product-galaxy-tab-s11.html#specs" alt="Экран Galaxy Tab S11 — характеристики планшета">
+      </map>
+      <figcaption class="actions">
+        <a class="text-link" href="product-galaxy-tab-s11.html#specs">Экран и характеристики</a>
+        <a class="text-link" href="product-galaxy-tab-s11.html#product-insight-title">Перо S Pen</a>
+      </figcaption>
+    </figure>
     <div class="story-copy">
       <h2>Как собран каталог</h2>
       <p>В витрине собраны устройства для учёбы, работы, игр и поездок. В каждой карточке указаны модель, конкретная конфигурация и цена. Например, у MacBook Air M5 в каталоге 16 ГБ оперативной памяти и накопитель на 512 ГБ.</p>
@@ -77,33 +89,7 @@
       <a class="text-link" href="compare.html">Открыть сравнение <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
   </section>
-  <section class="section" aria-labelledby="catalog-guide-title">
-    <div class="section-heading"><h2 id="catalog-guide-title">Что есть в каталоге</h2></div>
-    <ul class="category-guide">
-      <li><a href="catalog.html?category=phones"><span><strong>Смартфоны</strong><small>Сравни экран, камеру и объём памяти.</small></span><img src="images/iphone-17-pro.webp" alt="" width="90" height="90" loading="lazy"></a></li>
-      <li><a href="catalog.html?category=tablets"><span><strong>Планшеты</strong><small>Для заметок, чтения и рисования.</small></span><img src="images/ipad-air-11.webp" alt="" width="90" height="90" loading="lazy"></a></li>
-      <li><a href="catalog.html?category=laptops"><span><strong>Ноутбуки</strong><small>Подбери память и размер экрана под свои задачи.</small></span><img src="images/macbook-air-m5.webp" alt="" width="90" height="90" loading="lazy"></a></li>
-      <li><a href="catalog.html?category=gaming"><span><strong>Консоли</strong><small>Проверь объём накопителя и комплектацию.</small></span><img src="images/playstation-5-slim.jpg" alt="" width="90" height="90" loading="lazy"></a></li>
-      <li><a href="catalog.html?category=audio"><span><strong>Наушники</strong><small>Для музыки, подкастов и созвонов.</small></span><img src="images/airpods-4.webp" alt="" width="90" height="90" loading="lazy"></a></li>
-      <li><a href="catalog.html?category=wear"><span><strong>Смарт-часы</strong><small>Для тренировок, уведомлений и активности.</small></span><img src="images/apple-watch-11.jpg" alt="" width="90" height="90" loading="lazy"></a></li>
-    </ul>
-  </section>
-  <section class="section" id="journey"><div class="section-heading"><h2>Что можно сделать на сайте</h2></div><div class="topic-grid">
-    <article class="glass topic-card"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></span><h3>Найти по своим условиям</h3><p>Выбери категорию, укажи диапазон цены и отсортируй модели в каталоге.</p><a class="text-link" href="catalog.html#search">К фильтрам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-    <article class="glass topic-card"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg></span><h3>Проверить отличия</h3><p>Собери до трёх товаров в таблице и скрой одинаковые параметры одним переключателем.</p><a class="text-link" href="compare.html">К сравнению <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-    <article class="glass topic-card"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></span><h3>Сохранить выбор</h3><p>Избранное и сравнение сохраняются в браузере. Можно вернуться к ним после перезагрузки.</p><a class="text-link" href="favorites.html">К избранному <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-  </div></section>
-  <section class="section reviews-section" id="reviews"><div class="section-heading"><div><h2>Отзывы</h2><p class="section-subtitle">Примеры отзывов о выборе техники.</p></div></div><div class="review-grid">
-  <figure class="glass review-card"><figcaption><span class="review-avatar">А</span><div><strong>Анна</strong><small>Планшеты</small></div></figcaption><blockquote>Сравнила iPad Air и Galaxy Tab на одной странице. Сразу увидела, где другой экран и сколько памяти.</blockquote></figure>
-  <figure class="glass review-card"><figcaption><span class="review-avatar">М</span><div><strong>Максим</strong><small>Игровые консоли</small></div></figcaption><blockquote>Хорошо, что в карточке приставки отдельно написано про дисковод и геймпад в комплекте.</blockquote></figure>
-  <figure class="glass review-card"><figcaption><span class="review-avatar">К</span><div><strong>Ксения</strong><small>Ноутбуки</small></div></figcaption><blockquote>На телефоне сохранила два ноутбука в избранное, потом вернулась к сравнению и проверила разницу в памяти.</blockquote></figure>
-</div></section>
-  <section class="section order-guide"><div class="section-heading"><h2>Как оформить заказ</h2></div><ol class="guide-steps">
-  <li class="glass"><span class="step-badge" aria-hidden="true">01</span><h3>Выбери модель</h3><p>Открой характеристики товара. Если выбираешь между устройствами, добавь их в сравнительную таблицу.</p><a class="text-link" href="compare.html">Сравнить товары <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
-  <li class="glass"><span class="step-badge" aria-hidden="true">02</span><h3>Проверь условия</h3><p>В корзине можно изменить количество, применить промокод и выбрать доставку или самовывоз.</p><a class="text-link" href="index.html#faq">Условия доставки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
-  <li class="glass"><span class="step-badge" aria-hidden="true">03</span><h3>Оформи заявку</h3><p>Укажи контактные данные и подтверди заявку. Итог и способ получения можно посмотреть в личном кабинете.</p><a class="text-link" href="contacts.html#location">Где находится самовывоз <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
-</ol></section>
-  <section class="section project-note glass" aria-labelledby="project-title">
+  <div class="page-support"><section class="project-note glass" id="journey" aria-labelledby="project-title">
     <div>
       <h2 id="project-title">Как устроен магазин</h2>
       <p>Витрина показывает весь путь от поиска товара до заявки. Корзина пересчитывает сумму при смене промокода, количества или доставки. Для самовывоза можно посмотреть часы и карту пункта выдачи.</p>
@@ -113,13 +99,7 @@
       <a class="button button--primary" href="catalog.html">Открыть каталог</a>
       <a class="button button--secondary" href="contacts.html#location">Карта и часы работы</a>
     </div>
-  </section>
-  <section class="section guide-faq"><div class="section-heading"><h2>О проекте и получении заказа</h2></div><div class="faq-list">
-  <details open><summary>Где посмотреть оформленную заявку?</summary><p>После подтверждения она появится в разделе «Мои заказы» в личном кабинете.</p></details>
-  <details><summary>Откуда фотографии товаров?</summary><p>Витрина использует изображения карточек Store77. Ссылки на источники собраны в файле проекта.</p></details>
-  <details><summary>Где посмотреть карту и время работы?</summary><p>Адрес, часы и карта собраны в разделе <a href="contacts.html">«Контакты»</a>.</p></details>
-  <details><summary>Как начисляется скидка?</summary><p>В корзине промокод ELECTRON10 даёт скидку 10% на сумму товаров.</p></details>
-</div></section>
+  </section></div>
 </div>
 </main>
 <footer class="site-footer">

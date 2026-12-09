@@ -175,9 +175,14 @@
 
   function renderFavorites(products) {
     const grid = document.querySelector('[data-favorites-grid]');
+    const selection = document.querySelector('[data-favorites-selection]');
     const favorites = favoriteSet();
     const results = products.filter((product) => favorites.has(product.id));
     renderGrid(grid, results);
+    if (selection) {
+      selection.hidden = results.length === 0;
+      selection.querySelector('[data-favorites-total]').textContent = countLabel(results.length);
+    }
     document.querySelector('[data-favorites-empty]').hidden = results.length > 0;
   }
 

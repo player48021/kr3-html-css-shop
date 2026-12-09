@@ -5,6 +5,22 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const formatter = new Intl.NumberFormat('ru-RU');
 
+  const mappedImage = document.querySelector('img[usemap="#galaxy-details"]');
+  if (mappedImage && 'ResizeObserver' in window) {
+    const areas = [...document.querySelectorAll('#galaxy-details area')].map((area) => ({
+      area,
+      coordinates: area.coords.split(',').map(Number)
+    }));
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const scale = [width / Number(mappedImage.getAttribute('width')), height / Number(mappedImage.getAttribute('height'))];
+      for (const { area, coordinates } of areas) {
+        area.coords = coordinates.map((value, index) => Math.round(value * scale[index % 2])).join(',');
+      }
+    });
+    observer.observe(mappedImage);
+  }
+
   function countUp(display, target) {
     const duration = 560;
     let start;

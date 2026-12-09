@@ -44,7 +44,7 @@
   async function readCatalog() {
     if (location.protocol !== 'file:') {
       try {
-        const response = await fetch('data/products.json', { signal: AbortSignal.timeout(2500) });
+        const response = await fetch('data/products.json?v=photo-descriptions', { signal: AbortSignal.timeout(2500) });
         if (response.ok) {
           const products = await response.json();
           if (Array.isArray(products) && products.length && products.every((product) => typeof product?.id === 'string')) {

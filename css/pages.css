@@ -1,0 +1,168 @@
+.catalog-category-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: clamp(18px, 3vw, 32px);
+}
+.catalog-category-strip a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: .85rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.catalog-category-strip img {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 7px;
+  background: white;
+  object-fit: contain;
+}
+.catalog-category-strip a:is(:hover, :focus-visible) {
+  color: var(--color-link);
+  border-color: var(--color-link);
+  background: var(--color-accent-soft);
+}
+
+.contact-layout, .pickup-info { display: grid; gap: 14px; align-content: start; }
+.contact-layout > * { min-width: 0; }
+.pickup-info .contact-card a { overflow-wrap: anywhere; }
+.pickup-map { padding: clamp(12px, 3vw, 24px); }
+.pickup-map h2 { font-size: clamp(1.3rem, 3vw, 2rem); }
+.pickup-map .map-frame { border: 1px solid var(--color-border); border-radius: 13px; }
+
+.order-summary { border-top: 3px solid var(--color-primary); }
+.order-summary .text-link { margin-top: 12px; }
+.saved-toolbar { margin-bottom: 12px; padding: 9px 0; border-top: 1px solid var(--color-border); }
+.saved-toolbar p { margin: 0; }
+
+.compare-chooser {
+  display: grid;
+  gap: 14px 26px;
+  margin-top: 18px;
+  padding: clamp(14px, 3vw, 28px);
+}
+.compare-chooser h2 { margin-bottom: 7px; font-size: clamp(1.3rem, 2.8vw, 1.8rem); }
+.compare-chooser p { margin: 0; }
+.compare-options { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
+.compare-option { justify-content: flex-start; min-height: 40px; }
+.compare-option[aria-pressed="true"] { color: var(--color-link); background: var(--color-accent-soft); border-color: var(--color-link); }
+.compare-option::after { margin-left: 3px; content: "+" / ""; }
+.compare-option[aria-pressed="true"]::after { content: "✓" / ""; }
+
+.privacy-document {
+  display: grid;
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px);
+}
+.privacy-document section + section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+.privacy-document h2 { margin-bottom: 8px; font-size: clamp(1.2rem, 2.6vw, 1.75rem); }
+.privacy-document p { max-width: 62ch; margin: 0; }
+
+.product-spec-layout { display: grid; align-items: start; gap: 18px; }
+.product-specification, .product-insight { min-width: 0; }
+.product-insight {
+  --insight-tint: var(--color-mint);
+  padding: clamp(16px, 3vw, 28px);
+  background: linear-gradient(145deg, var(--insight-tint), var(--color-surface) 85%);
+}
+.product-insight:is([data-insight-category="audio"], [data-insight-category="gaming"]) { --insight-tint: var(--color-lavender); }
+.product-insight:is([data-insight-category="tablets"], [data-insight-category="laptops"]) { --insight-tint: var(--color-blue); }
+.product-insight[data-insight-category="wear"] { --insight-tint: var(--color-accent-soft); }
+[data-theme="dark"] .product-insight { background: linear-gradient(145deg, var(--insight-tint), var(--color-surface) 85%); }
+.product-insight h2 { margin-bottom: 9px; font-size: clamp(1.34rem, 2.4vw, 1.9rem); }
+.product-insight p { max-width: 45ch; margin-bottom: .65rem; }
+.product-insight p:last-child { margin-bottom: 0; }
+
+@media (min-width: 520px) {
+  .catalog-category-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-page="compare"] .support-card {
+    display: grid;
+    grid-template-columns: minmax(125px, .34fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+@media (min-width: 760px) {
+  .contact-layout { grid-template-columns: minmax(240px, .75fr) minmax(0, 1.4fr); gap: 20px; }
+  .compare-chooser { grid-template-columns: minmax(185px, .35fr) minmax(0, 1fr); align-items: start; }
+  .product-spec-layout { grid-template-columns: minmax(0, 1.35fr) minmax(245px, .85fr); gap: 24px; }
+  .product-insight { margin-top: clamp(38px, 4vw, 60px); }
+  .product-spotlight { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+}
+@media (min-width: 1000px) {
+  .catalog-category-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+body { min-height: 300vh; }
+[data-page="index"] body { min-height: 400vh; }
+main, main > .container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.page-support {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: center;
+  padding-block: clamp(42px, 8vh, 105px) clamp(18px, 4vh, 55px);
+}
+.support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr)); gap: 12px; }
+.support-card { padding: clamp(15px, 2.4vw, 25px); }
+.support-card h3 { margin-bottom: 8px; }
+.support-card p { max-width: 46ch; margin: 0; }
+.support-card .text-link { margin-top: 10px; }
+
+[data-page="catalog"] .support-card,
+[data-page="compare"] .support-card {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+}
+[data-page="compare"] .support-grid { grid-template-columns: 1fr; gap: 0; }
+[data-page="compare"] .support-card p { max-width: 68ch; }
+[data-page="favorites"] .support-card:nth-child(1) { background: var(--color-mint); }
+[data-page="favorites"] .support-card:nth-child(2) { background: var(--color-blue); }
+[data-page="favorites"] .support-card:nth-child(3) { background: var(--color-lavender); }
+[data-page="cart"] .support-card { border-top: 3px solid var(--color-success); }
+[data-page="cart"] .support-card:last-child { border-top-color: var(--color-primary); }
+[data-page="privacy"] .page-support { max-width: 780px; width: 100%; margin-inline: auto; }
+[data-page="privacy"] .support-card { border-inline-start: 3px solid var(--color-primary); }
+
+.product-spotlight {
+  display: grid;
+  align-items: center;
+  gap: clamp(16px, 4vw, 52px);
+  padding: clamp(14px, 4vw, 42px);
+}
+.spotlight-media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 160px;
+  border-radius: 13px;
+  background: white;
+}
+.spotlight-media img {
+  width: 100%;
+  max-height: 280px;
+  height: auto;
+  object-fit: contain;
+}
+.spotlight-copy h2 { margin-bottom: 9px; }
+.spotlight-copy p { max-width: 42ch; }

@@ -251,10 +251,6 @@
 [data-theme="dark"] .topic-card { background: linear-gradient(144deg, var(--color-lavender), var(--color-surface) 86%); }
 [data-theme="dark"] .review-card { background: var(--color-accent-soft); border-color: #624336; }
 [data-theme="dark"] .review-card :is(small, blockquote) { color: #f1d4c7; }
-[data-theme="dark"] .guide-steps li { background: var(--color-blue); border-color: #4a6279; }
-[data-theme="dark"] .step-badge { color: #e2effd; background: #374e64; border-color: #4a6279; }
-[data-theme="dark"] .guide-steps p { color: #ccdded; }
-[data-theme="dark"] .guide-steps .text-link { color: #b6dafe; }
 [data-theme="dark"] .guide-faq { background: var(--color-mint); border-color: var(--color-border); }
 [data-theme="dark"] .guide-faq details { background: var(--color-surface); border-color: var(--color-border); }
 [data-theme="dark"] .guide-faq details[open] { background: var(--color-bg); }

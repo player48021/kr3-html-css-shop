@@ -1,5 +1,4 @@
-.shop-stats,
-.category-guide {
+.shop-stats {
   display: grid;
   gap: clamp(8px, 1.5vw, 18px);
   margin: 0;
@@ -37,36 +36,6 @@
   line-height: 1;
 }
 
-.category-guide { list-style: none; }
-.category-guide li { min-width: 0; }
-.category-guide a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 100%;
-  padding: clamp(12px, 2.4vw, 21px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  transition: border-color .2s, box-shadow .2s;
-}
-.category-guide strong { display: block; font-size: 1.08rem; margin-bottom: 4px; }
-.category-guide small { display: block; color: var(--color-muted); font-size: .88rem; line-height: 1.45; }
-.category-guide img {
-  flex: 0 0 auto;
-  width: clamp(62px, 20vw, 90px);
-  aspect-ratio: 1;
-  height: auto;
-  object-fit: contain;
-  transition: transform .24s ease-out;
-}
-.category-guide a:is(:hover, :focus-visible) {
-  border-color: var(--color-primary-hover);
-  box-shadow: 0 8px 26px #26342a12;
-}
-.category-guide a:is(:hover, :focus-visible) strong { color: var(--color-link); }
-
 .project-note {
   display: grid;
   gap: 20px;
@@ -78,12 +47,11 @@
 .project-note p:last-child { margin-bottom: 0; }
 .project-note .actions { align-self: center; }
 
-@media (min-width: 600px) {
-  .category-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.catalog-photo { margin: 0; gap: 12px; }
+.catalog-photo figcaption { justify-content: center; text-align: center; }
+
 @media (min-width: 860px) {
   .shop-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .category-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-note { grid-template-columns: minmax(0, 1fr) minmax(0, .35fr); }
   .project-note .actions { justify-self: end; }
 }
@@ -109,10 +77,7 @@
     transform-origin: left center;
     animation: stat-line .56s ease-out both;
   }
-  .category-guide a:is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(-4deg); }
-
   @supports (animation-timeline: view()) {
-    .category-guide li,
     .project-note,
     .split-story .story-media {
       animation: editorial-reveal linear both;

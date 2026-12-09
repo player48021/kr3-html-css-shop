@@ -7,7 +7,7 @@
   .benefits li { align-items: flex-start; }
   .product-card__info { padding: 14px; }
   .product-type { font-size: .79rem; }
-  .contact-grid, .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .form-wide { grid-column: 1 / -1; }
   .cart-row { grid-template-columns: 74px 1fr max-content; }
   .cart-row__controls { grid-column: auto; }
